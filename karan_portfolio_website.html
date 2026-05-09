@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Karan Kumar Arya — Data Analyst & ML Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0A0A0F;--bg2:#111118;--bg3:#16161F;--bg4:#1C1C28;
+  --text:#F0EEF8;--text2:#A8A4C0;--text3:#5C587A;
+  --accent:#7C6EF5;--accent2:#B8AFFF;--accent3:#2A2540;
+  --green:#3DD68C;--pink:#E879A0;
+  --border:rgba(124,110,245,0.15);--border2:rgba(255,255,255,0.06);
+  --font-head:'Instrument Serif',Georgia,serif;
+  --font-body:'DM Sans',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+  --r:12px;--r2:20px;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);line-height:1.6;overflow-x:hidden}
+
+/* --- NAV --- */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1rem 2.5rem;background:rgba(10,10,15,0.85);backdrop-filter:blur(16px);border-bottom:0.5px solid var(--border)}
+.nav-logo{font-family:var(--font-mono);font-size:.85rem;color:var(--accent2);letter-spacing:.05em}
+.nav-links{display:flex;gap:1.75rem}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:.85rem;font-weight:500;letter-spacing:.02em;transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{background:var(--accent);color:#fff;padding:.45rem 1.1rem;border-radius:8px;font-size:.82rem;font-weight:600;text-decoration:none;transition:opacity .2s}
+.nav-cta:hover{opacity:.85}
+
+/* --- SECTIONS --- */
+section{padding:5rem 2.5rem;max-width:1100px;margin:0 auto}
+.section-tag{font-family:var(--font-mono);font-size:.75rem;color:var(--accent);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.75rem}
+h1,h2,h3{font-family:var(--font-head);font-weight:400}
+
+/* --- HERO --- */
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:6rem;max-width:1100px;margin:0 auto;padding-left:2.5rem;padding-right:2.5rem;position:relative}
+.hero-eyebrow{font-family:var(--font-mono);font-size:.8rem;color:var(--green);letter-spacing:.1em;margin-bottom:1.25rem;opacity:0;animation:fadeUp .6s .2s forwards}
+.hero-name{font-family:var(--font-head);font-size:clamp(3rem,7vw,5.5rem);line-height:1.05;color:var(--text);margin-bottom:.5rem;opacity:0;animation:fadeUp .6s .35s forwards}
+.hero-name em{font-style:italic;color:var(--accent2)}
+.hero-tagline{font-size:clamp(1rem,2vw,1.25rem);color:var(--text2);max-width:560px;margin-bottom:2rem;font-weight:300;line-height:1.7;opacity:0;animation:fadeUp .6s .5s forwards}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:fadeUp .6s .65s forwards}
+.btn-primary{background:var(--accent);color:#fff;padding:.7rem 1.75rem;border-radius:var(--r);font-weight:600;text-decoration:none;font-size:.9rem;transition:all .2s}
+.btn-primary:hover{background:var(--accent2);color:var(--bg);transform:translateY(-1px)}
+.btn-ghost{border:0.5px solid var(--border);color:var(--text2);padding:.7rem 1.75rem;border-radius:var(--r);font-weight:500;text-decoration:none;font-size:.9rem;transition:all .2s}
+.btn-ghost:hover{border-color:var(--accent);color:var(--text);transform:translateY(-1px)}
+.hero-stats{display:flex;gap:2.5rem;margin-top:3.5rem;padding-top:2.5rem;border-top:0.5px solid var(--border2);opacity:0;animation:fadeUp .6s .8s forwards;flex-wrap:wrap}
+.stat{display:flex;flex-direction:column}
+.stat-num{font-family:var(--font-head);font-size:1.9rem;color:var(--text);line-height:1}
+.stat-label{font-size:.78rem;color:var(--text3);margin-top:.25rem;letter-spacing:.04em}
+.hero-badge{position:absolute;top:30%;right:0;background:var(--bg3);border:0.5px solid var(--border);border-radius:var(--r2);padding:1rem 1.25rem;font-size:.78rem;opacity:0;animation:fadeIn .8s 1.2s forwards;max-width:200px}
+.badge-dot{width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block;margin-right:.5rem;animation:pulse 2s infinite}
+.badge-text{color:var(--text2);line-height:1.5}
+.badge-title{color:var(--text);font-weight:600;font-size:.82rem;margin-bottom:.25rem}
+
+/* --- ABOUT --- */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.about-text{color:var(--text2);font-size:1rem;line-height:1.8}
+.about-text p+p{margin-top:1rem}
+.about-text strong{color:var(--text);font-weight:500}
+.about-facts{display:flex;flex-direction:column;gap:1rem}
+.fact-card{background:var(--bg3);border:0.5px solid var(--border2);border-radius:var(--r);padding:1.1rem 1.25rem;display:flex;gap:1rem;align-items:flex-start;transition:border-color .2s}
+.fact-card:hover{border-color:var(--accent)}
+.fact-icon{font-size:1.25rem;margin-top:.1rem}
+.fact-body strong{display:block;color:var(--text);font-size:.9rem;font-weight:600;margin-bottom:.2rem}
+.fact-body span{color:var(--text2);font-size:.82rem}
+
+/* --- SKILLS --- */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem;margin-top:2.5rem}
+.skill-card{background:var(--bg3);border:0.5px solid var(--border2);border-radius:var(--r);padding:1.5rem;transition:all .2s;cursor:default}
+.skill-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.skill-cat{font-family:var(--font-mono);font-size:.7rem;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.75rem}
+.skill-list{display:flex;flex-wrap:wrap;gap:.5rem}
+.skill-pill{background:var(--bg4);border:0.5px solid var(--border2);border-radius:6px;padding:.3rem .65rem;font-size:.78rem;color:var(--text2);font-weight:500;transition:all .2s}
+.skill-card:hover .skill-pill{border-color:rgba(124,110,245,0.3);color:var(--text)}
+
+/* --- PROJECTS --- */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem;margin-top:2.5rem}
+.project-card{background:var(--bg3);border:0.5px solid var(--border2);border-radius:var(--r2);padding:1.75rem;display:flex;flex-direction:column;gap:1rem;transition:all .25s;position:relative;overflow:hidden}
+.project-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--pink));opacity:0;transition:opacity .2s}
+.project-card:hover{border-color:rgba(124,110,245,0.3);transform:translateY(-3px)}
+.project-card:hover::before{opacity:1}
+.project-header{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
+.project-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.project-links{display:flex;gap:.5rem}
+.project-link{color:var(--text3);text-decoration:none;font-size:.82rem;padding:.3rem .6rem;border:0.5px solid var(--border2);border-radius:6px;transition:all .2s}
+.project-link:hover{color:var(--accent2);border-color:var(--accent)}
+.project-title{font-family:var(--font-head);font-size:1.2rem;color:var(--text)}
+.project-desc{color:var(--text2);font-size:.87rem;line-height:1.7}
+.project-stack{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.25rem}
+.stack-tag{font-family:var(--font-mono);font-size:.68rem;color:var(--accent2);background:var(--accent3);padding:.2rem .55rem;border-radius:4px}
+.project-impact{background:rgba(61,214,140,0.08);border:0.5px solid rgba(61,214,140,0.2);border-radius:8px;padding:.6rem .9rem;font-size:.8rem;color:var(--green);margin-top:.25rem}
+
+/* --- EXPERIENCE --- */
+.exp-timeline{margin-top:2.5rem;display:flex;flex-direction:column;gap:0}
+.exp-item{display:grid;grid-template-columns:140px 1fr;gap:2rem;padding-bottom:2.5rem;position:relative}
+.exp-item:not(:last-child)::after{content:'';position:absolute;left:139px;top:8px;bottom:0;width:0.5px;background:var(--border2)}
+.exp-dot{width:10px;height:10px;border-radius:50%;border:2px solid var(--accent);background:var(--bg);position:absolute;left:135px;top:5px}
+.exp-date{font-family:var(--font-mono);font-size:.72rem;color:var(--text3);letter-spacing:.04em;text-align:right;padding-top:.1rem}
+.exp-content{}
+.exp-role{font-family:var(--font-head);font-size:1.15rem;color:var(--text);margin-bottom:.2rem}
+.exp-company{font-size:.85rem;color:var(--accent2);font-weight:500;margin-bottom:.85rem}
+.exp-bullets{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+.exp-bullets li{font-size:.85rem;color:var(--text2);padding-left:1.1rem;position:relative;line-height:1.6}
+.exp-bullets li::before{content:'→';position:absolute;left:0;color:var(--accent);font-size:.75rem;top:.05rem}
+
+/* --- EDUCATION --- */
+.edu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem;margin-top:2.5rem}
+.edu-card{background:var(--bg3);border:0.5px solid var(--border2);border-radius:var(--r);padding:1.5rem;transition:border-color .2s}
+.edu-card:hover{border-color:var(--accent)}
+.edu-degree{font-family:var(--font-head);font-size:1rem;color:var(--text);margin-bottom:.4rem}
+.edu-school{font-size:.85rem;color:var(--accent2);font-weight:500;margin-bottom:.25rem}
+.edu-period{font-family:var(--font-mono);font-size:.72rem;color:var(--text3)}
+
+/* --- CERTS --- */
+.certs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:2.5rem}
+.cert-card{background:var(--bg3);border:0.5px solid var(--border2);border-radius:var(--r);padding:1.25rem;display:flex;align-items:center;gap:.9rem;transition:all .2s}
+.cert-card:hover{border-color:var(--accent);transform:translateY(-1px)}
+.cert-logo{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;flex-shrink:0;font-family:var(--font-mono)}
+.cert-name{font-size:.83rem;color:var(--text);font-weight:600;line-height:1.3}
+.cert-issuer{font-size:.74rem;color:var(--text3);margin-top:.15rem}
+
+/* --- CONTACT --- */
+.contact-inner{background:var(--bg3);border:0.5px solid var(--border);border-radius:var(--r2);padding:3rem;text-align:center;position:relative;overflow:hidden}
+.contact-inner::before{content:'';position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:300px;height:300px;background:radial-gradient(circle,rgba(124,110,245,0.08) 0%,transparent 70%);pointer-events:none}
+.contact-title{font-family:var(--font-head);font-size:2.2rem;color:var(--text);margin-bottom:.75rem}
+.contact-sub{color:var(--text2);font-size:.95rem;max-width:440px;margin:0 auto 2rem}
+.contact-links{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.contact-link{display:flex;align-items:center;gap:.5rem;padding:.65rem 1.4rem;border:0.5px solid var(--border);border-radius:var(--r);color:var(--text2);text-decoration:none;font-size:.85rem;font-weight:500;transition:all .2s}
+.contact-link:hover{border-color:var(--accent);color:var(--text);transform:translateY(-1px)}
+
+/* --- FOOTER --- */
+footer{border-top:0.5px solid var(--border2);padding:1.75rem 2.5rem;text-align:center;color:var(--text3);font-size:.78rem;font-family:var(--font-mono)}
+
+/* --- SECTION HEADING --- */
+.section-head{margin-bottom:.25rem;font-size:clamp(1.7rem,4vw,2.5rem);color:var(--text);line-height:1.1}
+.section-sub{color:var(--text2);font-size:.92rem;max-width:480px;margin-top:.5rem;font-weight:300}
+
+/* --- ANIMATIONS --- */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(61,214,140,0.4)}50%{box-shadow:0 0 0 6px rgba(61,214,140,0)}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* --- DIVIDER --- */
+.divider{height:0.5px;background:var(--border2);max-width:1100px;margin:0 auto}
+
+@media(max-width:768px){
+  nav{padding:.85rem 1.25rem}
+  .nav-links{display:none}
+  section{padding:3.5rem 1.25rem}
+  #hero{padding:6rem 1.25rem 3rem}
+  .about-grid,.exp-item{grid-template-columns:1fr}
+  .exp-item::after,.exp-dot{display:none}
+  .exp-date{text-align:left}
+  .hero-badge{display:none}
+  .contact-inner{padding:2rem 1.25rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">kka.dev</span>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="#contact" class="nav-cta">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-eyebrow">Available for Internships · Delhi / Remote</div>
+  <h1 class="hero-name">Karan Kumar Arya.</h1>
+  <p class="hero-tagline">I turn raw data into decisions. CS undergrad building analytics systems, ML pipelines, and dashboards that actually move the needle.</p>
+  <div class="hero-actions">
+    <a href="#projects" class="btn-primary">See My Work</a>
+    <a href="mailto:karanuniq1008@gmail.com" class="btn-ghost">Get In Touch</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num">2</span><span class="stat-label">Internships completed</span></div>
+    <div class="stat"><span class="stat-num">40%</span><span class="stat-label">Reporting time saved at Premas</span></div>
+    <div class="stat"><span class="stat-num">85%+</span><span class="stat-label">ML model accuracy achieved</span></div>
+    <div class="stat"><span class="stat-num">4</span><span class="stat-label">Industry certifications</span></div>
+  </div>
+  <div class="hero-badge">
+    <div style="display:flex;align-items:center;margin-bottom:.5rem">
+      <span class="badge-dot"></span>
+      <span class="badge-title">Open to work</span>
+    </div>
+    <div class="badge-text">Data Analyst · ML Intern · Analytics Engineer</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-tag reveal">Who I am</div>
+  <h2 class="section-head reveal">Not just another CS student.</h2>
+  <div class="about-grid" style="margin-top:2.5rem">
+    <div class="about-text reveal">
+      <p>I'm a <strong>Computer Science undergraduate at Sharda University</strong> (graduating 2027) with a habit of building things that work in the real world not just on paper.</p>
+      <p>During my internship at <strong>Premas Life Sciences</strong>, I built dashboards that cut reporting time by 40% and automated pipelines that went from 2-day turnarounds to same-day delivery. That experience taught me that the best analytics work is invisible — it just makes decisions happen faster.</p>
+      <p>I'm strongest at the intersection of <strong>SQL + Power BI + Python</strong>, but I care more about the business question than the tool. Currently exploring ML systems and LLM evaluation pipelines.</p>
+    </div>
+    <div class="about-facts reveal">
+      <div class="fact-card">
+        <div class="fact-icon">📍</div>
+        <div class="fact-body"><strong>Based in Delhi, India</strong><span>Open to on-site (Gurugram/Delhi NCR) and remote</span></div>
+      </div>
+      <div class="fact-card">
+        <div class="fact-icon">🎓</div>
+        <div class="fact-body"><strong>B.Tech, Computer Science</strong><span>Sharda University · 2023 – 2027</span></div>
+      </div>
+      <div class="fact-card">
+        <div class="fact-icon">🔍</div>
+        <div class="fact-body"><strong>Looking for</strong><span>Data Analyst · ML Intern · Analytics roles</span></div>
+      </div>
+      <div class="fact-card">
+        <div class="fact-icon">⚡</div>
+        <div class="fact-body"><strong>Currently learning</strong><span>RAG architectures · LLM evaluation · Agent workflows</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-tag reveal">What I use</div>
+  <h2 class="section-head reveal">Technical Skills</h2>
+  <p class="section-sub reveal">Tools I've used in production, not just tutorials.</p>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-cat">Data & Analytics</div>
+      <div class="skill-list">
+        <span class="skill-pill">SQL</span><span class="skill-pill">MySQL</span><span class="skill-pill">Power BI</span><span class="skill-pill">DAX</span><span class="skill-pill">Tableau</span><span class="skill-pill">Looker Studio</span><span class="skill-pill">Excel</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-cat">Python Ecosystem</div>
+      <div class="skill-list">
+        <span class="skill-pill">Python</span><span class="skill-pill">Pandas</span><span class="skill-pill">NumPy</span><span class="skill-pill">scikit-learn</span><span class="skill-pill">Matplotlib</span><span class="skill-pill">Seaborn</span><span class="skill-pill">OpenCV</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-cat">ML & AI</div>
+      <div class="skill-list">
+        <span class="skill-pill">Supervised ML</span><span class="skill-pill">Classification</span><span class="skill-pill">Cross-validation</span><span class="skill-pill">Hyperparameter Tuning</span><span class="skill-pill">Flask REST API</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-cat">Web & Dev Tools</div>
+      <div class="skill-list">
+        <span class="skill-pill">HTML</span><span class="skill-pill">CSS</span><span class="skill-pill">JavaScript</span><span class="skill-pill">Git</span><span class="skill-pill">GitHub</span><span class="skill-pill">VS Code</span><span class="skill-pill">AWS</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-cat">Languages</div>
+      <div class="skill-list">
+        <span class="skill-pill">Python</span><span class="skill-pill">Java</span><span class="skill-pill">C++</span><span class="skill-pill">C</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-cat">Analytics Methods</div>
+      <div class="skill-list">
+        <span class="skill-pill">Dashboard design</span><span class="skill-pill">KPI tracking</span><span class="skill-pill">Cohort analysis</span><span class="skill-pill">Funnel tracking</span><span class="skill-pill">Report automation</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-tag reveal">What I've built</div>
+  <h2 class="section-head reveal">Featured Projects</h2>
+  <p class="section-sub reveal">Real problems. Real data. Real results.</p>
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <div class="project-header">
+        <div class="project-icon" style="background:rgba(124,110,245,0.12)">📊</div>
+        <div class="project-links">
+          <a href="#" class="project-link">GitHub ↗</a>
+          <a href="#" class="project-link">Demo ↗</a>
+        </div>
+      </div>
+      <div>
+        <div class="project-title">Scalable Sales Analytics System</div>
+        <div class="project-desc">End-to-end analytics dashboard processing quarterly sales data across product categories and regions — built to mirror real retail supply chain intelligence.</div>
+      </div>
+      <div class="project-stack">
+        <span class="stack-tag">SQL</span><span class="stack-tag">Python</span><span class="stack-tag">Power BI</span><span class="stack-tag">DAX</span><span class="stack-tag">Excel</span>
+      </div>
+      <div class="project-impact">↑ Reduced stakeholder analysis effort by ~50% via DAX KPI automation</div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-header">
+        <div class="project-icon" style="background:rgba(232,121,160,0.12)">🤖</div>
+        <div class="project-links">
+          <a href="#" class="project-link">GitHub ↗</a>
+          <a href="#" class="project-link">Demo ↗</a>
+        </div>
+      </div>
+      <div>
+        <div class="project-title">ML Image Classification System</div>
+        <div class="project-desc">Supervised ML pipeline for multi-class image classification with a Flask REST API — full OOP design from preprocessing through inference, deployed as a web service.</div>
+      </div>
+      <div class="project-stack">
+        <span class="stack-tag">Python</span><span class="stack-tag">scikit-learn</span><span class="stack-tag">OpenCV</span><span class="stack-tag">Flask</span><span class="stack-tag">Java</span>
+      </div>
+      <div class="project-impact">↑ 85%+ test accuracy · +15% from custom preprocessing module</div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-tag reveal">Where I've worked</div>
+  <h2 class="section-head reveal">Experience</h2>
+  <div class="exp-timeline">
+
+    <div class="exp-item reveal">
+      <div>
+        <div class="exp-date">May – Jul 2025</div>
+        <div class="exp-dot"></div>
+      </div>
+      <div class="exp-content">
+        <div class="exp-role">Data Analyst Intern</div>
+        <div class="exp-company">Premas Life Sciences · Delhi</div>
+        <ul class="exp-bullets">
+          <li>Built Power BI dashboards tracking 5+ KPIs — cut manual reporting time by 40%</li>
+          <li>Queried large customer datasets with SQL to surface trends powering data-backed sales strategy</li>
+          <li>Automated weekly/monthly reporting pipelines: 2-day turnaround → same-day delivery</li>
+          <li>Collaborated cross-functionally to translate data findings into actionable business plans</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div>
+        <div class="exp-date">Sep – Nov 2025</div>
+        <div class="exp-dot"></div>
+      </div>
+      <div class="exp-content">
+        <div class="exp-role">Web Development Intern</div>
+        <div class="exp-company">Apexplanet Software Pvt. Ltd. · Delhi</div>
+        <ul class="exp-bullets">
+          <li>Built scalable UI components (HTML/CSS/JS) under an AICTE-approved GoI internship program</li>
+          <li>Delivered all modules on schedule within a structured engineering environment</li>
+          <li>Strengthened component architecture and client-side design fundamentals</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EDUCATION + CERTS -->
+<section id="education">
+  <div class="section-tag reveal">Background</div>
+  <h2 class="section-head reveal">Education</h2>
+  <div class="edu-grid">
+    <div class="edu-card reveal">
+      <div class="edu-degree">B.Tech in Computer Science Engineering</div>
+      <div class="edu-school">Sharda University, Greater Noida</div>
+      <div class="edu-period">2023 – 2027</div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-degree">Senior Secondary — Science</div>
+      <div class="edu-school">Kendriya Vidyalaya Majid Moth, Delhi</div>
+      <div class="edu-period">2020 – 2022</div>
+    </div>
+  </div>
+
+  <div class="section-tag reveal" style="margin-top:3rem">Credentials</div>
+  <h2 class="section-head reveal">Certifications</h2>
+  <div class="certs-grid">
+    <div class="cert-card reveal">
+      <div class="cert-logo" style="background:rgba(255,153,0,0.12);color:#FF9900">AWS</div>
+      <div><div class="cert-name">Cloud Practitioner Essentials</div><div class="cert-issuer">Amazon Web Services · 2025</div></div>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-logo" style="background:rgba(124,110,245,0.12);color:var(--accent2)">FS</div>
+      <div><div class="cert-name">Full Stack Web Dev Bootcamp</div><div class="cert-issuer">Udemy · 2025</div></div>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-logo" style="background:rgba(61,214,140,0.1);color:var(--green)">DS</div>
+      <div><div class="cert-name">Data Science</div><div class="cert-issuer">Udemy · 2024</div></div>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-logo" style="background:rgba(232,121,160,0.1);color:var(--pink)">OA</div>
+      <div><div class="cert-name">Java Programming</div><div class="cert-issuer">Oracle Academy · 2024</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner reveal">
+    <div class="section-tag" style="margin-bottom:1rem">Let's connect</div>
+    <div class="contact-title">Got a role or project in mind?</div>
+    <p class="contact-sub">I'm actively looking for data analyst, ML, or analytics internships. Response time: usually same day.</p>
+    <div class="contact-links">
+      <a href="mailto:karanuniq1008@gmail.com" class="contact-link">✉ karanuniq1008@gmail.com</a>
+      <a href="tel:+918076697821" class="contact-link">📞 +91-8076697821</a>
+      <a href="https://www.linkedin.com/in/karan-kr-arya-a2873a30b/" class="contact-link">in LinkedIn</a>
+      <a href="https://github.com/01Karan01" class="contact-link">⌥ GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Built with precision · Karan Kumar Arya © 2025 · Delhi, India
+</footer>
+
+<script>
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if(target){ e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  });
+});
+</script>
+</body>
+</html>
